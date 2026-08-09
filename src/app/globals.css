@@ -1,0 +1,407 @@
+@import "tailwindcss";
+
+/*
+  Theme tokens. Token names read "dark" (night/ivory) for historical reasons,
+  but they are semantic: night = background, ivory = foreground, etc.
+  Light mode is the default; [data-theme="dark"] (site toggle) and .theme-dark
+  (admin console, always dark) override.
+*/
+:root {
+  --night: #faf8f2; /* page background */
+  --night-soft: #f3eee3; /* alternate section background */
+  --night-raised: #e9e2d2; /* raised surface / image placeholder */
+  --gold: #9c7433; /* primary accent */
+  --gold-bright: #7a5a23; /* accent hover (deeper on light) */
+  --gold-deep: #c2a05e; /* decorative gold */
+  --ivory: #211b12; /* primary text */
+  --ivory-muted: #5d5546; /* secondary text */
+  --sand: #8b8271; /* tertiary text */
+  --line: rgba(156, 116, 51, 0.28);
+  --line-soft: rgba(33, 27, 18, 0.12);
+  --glass-bg: rgba(250, 248, 242, 0.82);
+  --card-grad-a: rgba(255, 255, 255, 0.92);
+  --card-grad-b: rgba(250, 247, 240, 0.96);
+  --shadow-header: 0 8px 32px rgba(70, 55, 25, 0.1);
+  --glow-opacity: 0.1;
+  --grad-1: #7a5a23;
+  --grad-2: #9c7433;
+  --grad-3: #c2a05e;
+  --scroll-thumb: #d8cdb4;
+}
+
+[data-theme="dark"],
+.theme-dark {
+  --night: #0b0a08;
+  --night-soft: #14120e;
+  --night-raised: #1c1913;
+  --gold: #c6a15b;
+  --gold-bright: #e3c07f;
+  --gold-deep: #9a7a3c;
+  --ivory: #f4efe6;
+  --ivory-muted: #b8b0a0;
+  --sand: #8a8272;
+  --line: rgba(198, 161, 91, 0.18);
+  --line-soft: rgba(244, 239, 230, 0.08);
+  --glass-bg: rgba(11, 10, 8, 0.72);
+  --card-grad-a: rgba(28, 25, 19, 0.9);
+  --card-grad-b: rgba(20, 18, 14, 0.94);
+  --shadow-header: 0 8px 40px rgba(0, 0, 0, 0.5);
+  --glow-opacity: 0.14;
+  --grad-1: #9a7a3c;
+  --grad-2: #e3c07f;
+  --grad-3: #f5e3b8;
+  --scroll-thumb: #2c2820;
+}
+
+@theme inline {
+  --color-night: var(--night);
+  --color-night-soft: var(--night-soft);
+  --color-night-raised: var(--night-raised);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-deep: var(--gold-deep);
+  --color-ivory: var(--ivory);
+  --color-ivory-muted: var(--ivory-muted);
+  --color-sand: var(--sand);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --font-sans: var(--font-inter);
+  --font-display: var(--font-playfair);
+  --animate-marquee: marquee 42s linear infinite;
+  --animate-kenburns: kenburns 24s ease-in-out infinite alternate;
+  --animate-shimmer: shimmer 2.4s linear infinite;
+  --animate-float: float 7s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--night);
+  color: var(--ivory);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.4s ease, color 0.4s ease;
+}
+
+::selection {
+  background: var(--gold);
+  color: var(--night);
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--night);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--scroll-thumb);
+  border-radius: 8px;
+  border: 2px solid var(--night);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold-deep);
+}
+
+/* Typography helpers */
+.font-display {
+  font-family: var(--font-playfair), Georgia, serif;
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.eyebrow {
+  font-size: 0.6875rem;
+  letter-spacing: 0.42em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 600;
+}
+
+/* Gold gradient text */
+.text-gold-gradient {
+  background: linear-gradient(
+    115deg,
+    var(--grad-1) 0%,
+    var(--grad-2) 30%,
+    var(--grad-3) 50%,
+    var(--grad-2) 70%,
+    var(--grad-1) 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Fixed-bright gradient for text sitting on dark photography (both themes) */
+.text-gold-gradient-bright {
+  background: linear-gradient(
+    115deg,
+    #9a7a3c 0%,
+    #e3c07f 30%,
+    #f5e3b8 50%,
+    #e3c07f 70%,
+    #9a7a3c 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Outline button for use on dark photography (both themes) */
+.btn-outline-light {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid rgba(244, 239, 230, 0.45);
+  color: #f4efe6;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 1.05rem 2.4rem;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.btn-outline-light:hover {
+  border-color: #e3c07f;
+  color: #e3c07f;
+  background: rgba(227, 192, 127, 0.08);
+  transform: translateY(-1px);
+}
+.btn-outline-light:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Hairline gold rule */
+.gold-rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+
+/* Glass surfaces */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px) saturate(1.4);
+  -webkit-backdrop-filter: blur(18px) saturate(1.4);
+}
+
+.glass-card {
+  background: linear-gradient(160deg, var(--card-grad-a), var(--card-grad-b));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(12px);
+}
+
+.shadow-header {
+  box-shadow: var(--shadow-header);
+}
+
+/* Buttons */
+.btn-gold {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  background: linear-gradient(120deg, #b08d4a, #d9b878 45%, #b08d4a);
+  background-size: 200% 100%;
+  color: #14110a;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 1.05rem 2.4rem;
+  transition:
+    background-position 0.55s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.35s ease;
+  cursor: pointer;
+}
+.btn-gold:hover {
+  background-position: 100% 0;
+  box-shadow: 0 8px 32px rgba(176, 141, 74, 0.4);
+  transform: translateY(-1px);
+}
+.btn-gold:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-gold:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.625rem;
+  border: 1px solid var(--line);
+  color: var(--ivory);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  padding: 1.05rem 2.4rem;
+  transition:
+    border-color 0.3s ease,
+    color 0.3s ease,
+    background 0.3s ease,
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.btn-outline:hover {
+  border-color: var(--gold);
+  color: var(--gold-bright);
+  background: color-mix(in srgb, var(--gold) 8%, transparent);
+  transform: translateY(-1px);
+}
+.btn-outline:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Inputs */
+.input-lux {
+  width: 100%;
+  background: color-mix(in srgb, var(--ivory) 4%, transparent);
+  border: 1px solid var(--line-soft);
+  color: var(--ivory);
+  padding: 0.95rem 1.15rem;
+  font-size: 0.9375rem;
+  transition:
+    border-color 0.25s ease,
+    background 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.input-lux::placeholder {
+  color: var(--sand);
+}
+.input-lux:focus {
+  outline: none;
+  border-color: var(--gold);
+  background: color-mix(in srgb, var(--ivory) 6%, transparent);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 14%, transparent);
+}
+.input-lux.input-error {
+  border-color: #d33c42;
+}
+
+.label-lux {
+  display: block;
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory-muted);
+  margin-bottom: 0.55rem;
+  font-weight: 500;
+}
+
+/* Keyframes */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes kenburns {
+  from {
+    transform: scale(1) translateY(0);
+  }
+  to {
+    transform: scale(1.12) translateY(-2%);
+  }
+}
+
+@keyframes shimmer {
+  from {
+    background-position: -200% 0;
+  }
+  to {
+    background-position: 200% 0;
+  }
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-14px);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Ambient glow blobs */
+.glow-gold {
+  position: absolute;
+  border-radius: 9999px;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, #c6a15b calc(var(--glow-opacity) * 100%), transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+  filter: blur(40px);
+}
+
+/* Image overlays */
+.img-vignette::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--night) 85%, transparent) 0%,
+    color-mix(in srgb, var(--night) 15%, transparent) 40%,
+    color-mix(in srgb, var(--night) 25%, transparent) 100%
+  );
+  pointer-events: none;
+}
+
+/* Photo panels that must stay dark-cinematic in BOTH themes.
+   Inside a .photo-dark region, text utilities keep readable light-on-dark. */
+.photo-dark {
+  --panel-fg: #f4efe6;
+  --panel-fg-muted: #cfc8ba;
+  color: var(--panel-fg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
